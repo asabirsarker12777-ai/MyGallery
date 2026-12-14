@@ -16,6 +16,8 @@ jobs:
         with:
           gradle-version: 8.11.1
       - run: unzip -o MyGallery.zip -d project
+            - run: |
+          sed -i 's#mavenCentral()#maven("https://maven-central.storage-download.googleapis.com/maven2/"); mavenCentral()#g' project/settings.gradle.kts
       - run: gradle assembleDebug
         working-directory: project
       - uses: actions/upload-artifact@v4
